@@ -2,8 +2,8 @@ const DELAY = 500;
 
 $(document).ready(function() {
 
-    var wow = new WOW();
-    wow.init();
+    // var wow = new WOW();
+    // wow.init();
 
     $("#menu").css("width", $(window).width() + "px");
 

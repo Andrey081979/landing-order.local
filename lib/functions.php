@@ -32,7 +32,7 @@
         global $mysqli;
         $result_set = $mysqli->query($query);
         // echo $query;
-        if (is_null($result_set) || $result_set->num_rows) return false;
+        if (!$result_set || $result_set->num_rows === 0) return false;
         $arr = array_values($result_set->fetch_assoc());
         $result_set->close();
         return $arr[0];
@@ -93,7 +93,7 @@
         foreach ($data as $key => $value) {
             $query .= "`$key` = ";
             if (is_null($value)) $query .= "null,";
-            else $query .= "`".$mysqli->real_escape_string($value)."`,";
+            else $query .= "'".$mysqli->real_escape_string($value)."',";
         }
         $query = substr($query, 0, -1);
         $query .= " WHERE `id` = `$id`";

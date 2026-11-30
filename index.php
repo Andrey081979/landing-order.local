@@ -2,6 +2,14 @@
 
     require_once "lib/start.php";
 
+    if (!isset($_SESSION["split"]) || !$_SESSION["split"]) {
+        $values = array("wow", "no_wow");
+        $rand = mt_rand(0, count($values) - 1);
+        $_SESSION["split"] = $values[$rand];
+    }
+    // print_r($_SESSION);
+    // echo $_SESSION["split"];
+
     // unset($_SESSION["camp_id"]);
     if (!isset($_SESSION["camp_id"]) || !$_SESSION["camp_id"]) {
         $data = array();
@@ -329,5 +337,9 @@
             alert ("<?= $message ?>");
         </script>
     <?php } ?>
+    <script type="text/javascript">
+    var wow = new WOW();
+    <?php if ($_SESSION["split"] == "wow") { ?> wow.init(); <?php } ?>
+    </script>
 </body>
 </html>

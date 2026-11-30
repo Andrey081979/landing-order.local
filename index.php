@@ -1,6 +1,25 @@
 <?php 
 
-require_once "lib/start.php";
+    require_once "lib/start.php";
+
+    // unset($_SESSION["camp_id"]);
+    if (!isset($_SESSION["camp_id"]) || !$_SESSION["camp_id"]) {
+        $data = array();
+        $data["ip"] = ip2long($_SERVER["REMOTE_ADDR"]);
+        $data["utm_source"] = isset($request["utm_source"])? $request["utm_source"] : null;
+        $data["utm_campaign"] = isset($request["utm_campaign"])? $request["utm_campaign"] : null;
+        $data["utm_contant"] = isset($request["utm_contant"])? $request["utm_contant"] : null;
+        $data["utm_term"] = isset($request["utm_term"])? $request["utm_term"] : null;
+        $camp_id = getCampID($data);
+        // echo $camp_id;
+        if (!$camp_id) {
+            $data["ref"] = isset($_SERVER["HTTP_REFERER"])? $_SERVER["HTTP_REFERER"] : null;
+            $data["date"] = time();
+            $camp_id = addCamp($data);
+        }
+        $_SESSION["camp_id"] = $camp_id;
+    }
+    // print_r($_SESSION);
 
 ?>
 

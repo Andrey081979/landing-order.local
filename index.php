@@ -22,7 +22,7 @@ require_once "lib/start.php";
 	<script type="text/javascript" src="/fancybox/jquery.fancybox.pack.js"></script>
     <script type="text/javascript" src="/js/functions.js"></script>
 </head>
-<body>
+<body>    
     <div id="parent_popup">
         <div id="popup">
             <div id="popup_close">
@@ -305,5 +305,10 @@ require_once "lib/start.php";
             <div class="clear"></div>
         </div>
     </footer>
+    <?php if ($message) { ?>
+        <script type="text/javascript">
+            alert ("<?= $message ?>");
+        </script>
+    <?php } ?>
 </body>
 </html>

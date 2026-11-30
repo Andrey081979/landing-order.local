@@ -2,6 +2,10 @@
 
 $mysqli = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
+function addOrder($data) {
+    return addRow("lan_orders", $data);
+}
+
 function getCell($query) {
     global $mysqli;
     $result_set = $mysqli->query($query);
@@ -50,7 +54,7 @@ function addRow($table, $data) {
     $query .= ") VALUES (";
     foreach ($data as $value) {
         if (is_null($value)) $query .= "null,";
-        else $query .= "`".$mysqli->real_escape_string($value)."`,";
+        else $query .= "'".$mysqli->real_escape_string($value)."',";
     }
     $query = substr($query, 0, -1);
     $query .= ")";
@@ -71,6 +75,22 @@ function setRow($table, $id, $data) {
     $query = substr($query, 0, -1);
     $query .= " WHERE `id` = `$id`";
     return $mysqli->query($query);
+}
+
+function xss($data) {
+    if (is_array($data)) {
+        $escaped = array();
+        foreach ($data as $key => $value) {
+            $escaped[$key] = xss($value);
+        }
+        return $escaped;
+    }
+    return trim(htmlspecialchars($data));
+}
+
+function redirect($link) {
+    header("Location: $link");
+    exit;
 }
 
 ?>

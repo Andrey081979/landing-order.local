@@ -11,7 +11,7 @@
     define("DB_PASSWORD", "");
     define("DB_NAME", "landing-order");
 
-    require_once "lib/functions.php";
-    require_once "lib/request.php";
+    require_once __DIR__ . "/functions.php";
+    require_once __DIR__ . "/request.php";
 
 ?>

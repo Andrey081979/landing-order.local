@@ -8,6 +8,7 @@
     <link type="text/css" rel="stylesheet" href="/styles/admin.css" />
 </head>
 <body>
+<?php if (isAdmin()) { ?>
     <div id="logout">
         <a href="/admin?logout=1">Выход</a>
     </div>
@@ -16,4 +17,4 @@
         <a href="/admin/orders.php">Заказы</a>
         <a href="/admin/statistics.php">Статистика</a>
     </div>
-</body>
+<?php } ?>

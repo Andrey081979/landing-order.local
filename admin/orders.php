@@ -1,7 +1,7 @@
 <?php 
     require_once "../lib/start.php";
     require_once "top.php";
-?>
+    if (isAdmin()) { $orders = getOrders(); ?>    
 
 <div id="form_order">
     <h1>Добавить заказ</h1>
@@ -39,8 +39,25 @@
         <td>Дата аннулирования</td>
         <td>Функции</td>
     </tr>
+    <?php foreach ($orders as $order) { ?>
+        <tr>
+            <td><?= $order["id"] ?></td>
+            <td><?php if ($order["price"]) { ?><?= $order["price"] ?> рублей<?php } else { ?>Нет<?php } ?></td>
+            <td><?= $order["phone"] ?></td>
+            <td><?php if ($order["date_order"]) { ?><?= date(FORMAT_DATE, $order["date_order"]) ?><?php } else { ?>Нет<?php } ?></td>
+            <td><?php if ($order["date_confirm"]) { ?><?= date(FORMAT_DATE, $order["date_confirm"]) ?><?php } else { ?>Нет<?php } ?></td>
+            <td><?php if ($order["date_pay"]) { ?><?= date(FORMAT_DATE, $order["date_pay"]) ?><?php } else { ?>Нет<?php } ?></td>
+            <td><?php if ($order["date_cancel"]) { ?><?= date(FORMAT_DATE, $order["date_cancel"]) ?><?php } else { ?>Нет<?php } ?></td>
+            <td>
+                <a href="/admin/orders.php?func=edit&amp;id=<?= $order["id"] ?>">Редактировать</a>
+                <br>
+                <a href="/admin/orders.php?func=delete&amp;id=<?= $order["id"] ?>">Удалить</a>
+            </td>
+        </tr>
+    <?php } ?>
 </table>
 
+<?php } else require_once "auth.php" ?>
 <?php 
     require_once "footer.php";
 ?>

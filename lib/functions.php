@@ -98,6 +98,16 @@
         return getDataForOrders(false, "date_cancel");
     }
 
+    //  7   4-4 Вывод заказов
+
+    function getOrders() {
+        $query = "SELECT * FROM `lan_orders` ORDER BY `date_order` DESC";
+        $result = getTable($query);
+        // print_r($result);
+        if (!$result) return array();
+        return $result;
+    }
+
     //  1    Функции для работы с Базой Данных
 
     function getCell($query) {

@@ -19,6 +19,8 @@
     define("DB_PASSWORD", "");
     define("DB_NAME", "landing-order");
 
+    define("FORMAT_DATE", "Y.m.d H:i:s");
+
     require_once __DIR__ . "/functions.php";
     require_once __DIR__ . "/request.php";
 

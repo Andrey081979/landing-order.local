@@ -54,6 +54,50 @@
         unset($_SESSION["password"]);
     }
 
+    //  6   4-3 Вывод статистики
+
+    function getDataForOrders($count = true, $field = false) {
+        if ($count) $count = "COUNT(`id`)";
+        else $count = "SUM(`price`)";
+        $query = "SELECT $count FROM `lan_orders`";
+        if ($field) $query .= " WHERE `$field` IS NOT NULL";
+        $result = getCell($query);
+        if (!$result) return 0;
+        return $result;
+    }
+
+    function getCountOrders() {
+        return getDataForOrders();
+    }
+
+    function getCountConfirmOrders() {
+        return getDataForOrders(true, "date_confirm");
+    }
+
+    function getCountPayOrders() {
+        return getDataForOrders(true, "date_pay");
+    }
+
+    function getCountCancelOrders() {
+        return getDataForOrders(true, "date_cancel");
+    }
+
+    function getSummaOrders() {
+        return getDataForOrders(false);
+    }
+
+    function getSummaConfirmOrders() {
+        return getDataForOrders(false, "date_confirm");
+    }
+
+    function getSummaPayOrders() {
+        return getDataForOrders(false, "date_pay");
+    }
+
+    function getSummaCancelOrders() {
+        return getDataForOrders(false, "date_cancel");
+    }
+
     //  1    Функции для работы с Базой Данных
 
     function getCell($query) {

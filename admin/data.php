@@ -10,13 +10,13 @@
         <td>Общая сумма аннулированных заявок</td>
     </tr>
     <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>рублей</td>
-        <td>рублей</td>
-        <td>рублей</td>
-        <td>рублей</td>
+        <td><?= getCountOrders() ?></td>
+        <td><?= getCountConfirmOrders() ?></td>
+        <td><?= getCountPayOrders() ?></td>
+        <td><?= getCountCancelOrders() ?></td>
+        <td><?= getSummaOrders() ?> рублей</td>
+        <td><?= getSummaConfirmOrders() ?> рублей</td>
+        <td><?= getSummaPayOrders() ?> рублей</td>
+        <td><?= getSummaCancelOrders() ?> рублей</td>
     </tr>
 </table>

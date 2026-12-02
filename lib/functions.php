@@ -34,6 +34,8 @@
     }
 
     function login($login, $password) {
+        // echo $login.'<br />';
+        // echo $password.'<br />';
         $password = hashSecret($password);
         if (isAdmin($login, $password)) {
             $_SESSION["login"] = $login;
@@ -45,6 +47,11 @@
 
     function hashSecret($str) {
         return md5($str.SECRET);
+    }
+
+    function logout() {
+        unset($_SESSION["login"]);
+        unset($_SESSION["password"]);
     }
 
     //  1    Функции для работы с Базой Данных

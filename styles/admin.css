@@ -35,7 +35,7 @@ table td {
 
 /* #form_order */
 
-#form_order, #statistics {
+#form_order, #statistics, #auth {
     text-align: center;
 }
 
@@ -55,6 +55,10 @@ form label {
 
 #statistics label {
     width: 138px;
+}
+
+#auth label {
+    width: 70px;
 }
 
 input[type="submit"] {

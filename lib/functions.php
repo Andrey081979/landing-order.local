@@ -54,6 +54,15 @@
         unset($_SESSION["password"]);
     }
 
+    // 8    4-6 Редактирование заказов
+
+    function getOrder($id) {
+        if(!is_numeric($id)) exit;
+        global $mysqli;
+        $query = "SELECT * FROM `lan_orders` WHERE `id` = '".$mysqli->real_escape_string($id)."'";
+        return getRow($query);
+    }
+
     //  6   4-3 Вывод статистики
 
     function getDataForOrders($count = true, $field = false) {

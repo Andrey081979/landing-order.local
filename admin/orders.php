@@ -1,25 +1,25 @@
 <?php 
     require_once "../lib/start.php";
     require_once "top.php";
-    if (isAdmin()) { $orders = getOrders(); ?>    
+    if (isAdmin()) { $orders = getOrders(); $fd = $request; ?>    
 
 <div id="form_order">
     <h1>Добавить заказ</h1>
     <form name="form_order" action="orders.php" method="post">
         <div>
-            <label>Цена:</label> <input type="text" name="price" />
+            <label>Цена:</label> <input type="text" name="price" value="<?php if (isset($fd["price"]) && $fd["price"]) { ?><?= $fd["price"] ?><?php } ?>"/>
         </div>
         <div>
-            <label>Телефон:</label> <input type="text" name="phone" />
+            <label>Телефон:</label> <input type="text" name="phone" value="<?php if (isset($fd["phone"]) && $fd["phone"]) { ?><?= $fd["phone"] ?><?php } ?>"/>
         </div>
         <div>
-            <label>Подтверждён:</label><input type="checkbox" name="confirm" />
+            <label>Подтверждён:</label><input type="checkbox" name="confirm" <?php if (isset($fd["confirm"])) { ?>checked="checked"<?php } ?>/>
         </div>
         <div>
-            <label>Оплачен:</label><input type="checkbox" name="pay" />
+            <label>Оплачен:</label><input type="checkbox" name="pay" <?php if (isset($fd["pay"])) { ?>checked="checked"<?php } ?>/>
         </div>
         <div>
-            <label>Аннулирован:</label><input type="checkbox" name="cancel" />
+            <label>Аннулирован:</label><input type="checkbox" name="cancel" <?php if (isset($fd["cancel"])) { ?>checked="checked"<?php } ?>/>
         </div>
         <div>
             <input type="hidden" name="id" value="0" />
@@ -28,6 +28,7 @@
     </form>
 </div>
 <h1>Заказы</h1>
+<?php if ($message) { ?><p class="message"><?= $message ?></p><?php } ?>
 <table>
     <tr>
         <td>ID</td>

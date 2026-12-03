@@ -2,6 +2,8 @@
 
     $request = xss($_REQUEST);
 
+    if (isset($request["message"])) $message = $request["message"];
+
     if (isset($request["order"])) {
         $data = array();
         $data["phone"] = $request["phone"];
@@ -15,9 +17,31 @@
         if (login($request["login"], $request["password"])) redirect("/admin");
         else $message = "Неверные имя пользователя и/или пароль!";
     }
-    elseif (isset($request["logout"])) {
-        logout();
-        redirect("/admin");
+    
+    if (isAdmin()) {
+        if (isset($request["logout"])) {
+            logout();
+            redirect("/admin");
+        }
+        elseif (isset($request["add"])) {
+            $date = array();
+            $data["price"] = ($request["price"])? $request["price"] : null;
+            $data["phone"] = $request["phone"];
+            $data["date_order"] = time();
+            if (isset($request["confirm"])) $data["date_confirm"] = time();
+            if (isset($request["pay"])) $data["date_pay"] = time();
+            if (isset($request["cancel"])) $data["date_cancel"] = time();
+            if ($data["phone"]) {
+                if (addOrder($data)) { 
+                    $message = "Заказ успешно добавлен!";
+                    redirect("/admin/orders.php?message=".urlencode($message));
+                }
+                else $message = "Ошибка при добавлении заказа!";
+            }
+            else $message = "Вы не указали телефон!";
+        }
     }
+
+    
 
 ?>

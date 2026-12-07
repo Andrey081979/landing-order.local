@@ -67,6 +67,12 @@
         return setRow("lan_orders", $id, $data);
     }
 
+    //  9   4-7 Удаление заказов
+
+    function deleteOrder($id) {
+        return deleteRow("lan_orders", $id);
+    }
+
     //  6   4-3 Вывод статистики
 
     function getDataForOrders($count = true, $field = false) {
@@ -119,6 +125,66 @@
         // print_r($result);
         if (!$result) return array();
         return $result;
+    }
+
+    //  10  4-8 Формирование WHERE для статистики
+
+    function getWhereForOrders($data_st) {
+        global $mysqli;
+        foreach ($data_st as $key => $value) $data[$key] = $mysqli->real_escape_string($value);
+        $log = $data_st["log"];
+
+        $where = "";
+
+        //  "FROM - TO"
+        $ft = "";           
+
+        if ($data_st["from"] || $data_st["to"]) {
+            if ($data_st["from"]) {
+                $ft = "`date_order` > '".$data_st["from"]."'";
+            }
+            if ($data_st["to"]) {
+                $temp = "`date_order` < '".$data_st["from"]."'";
+                if ($ft) $ft .= "AND $temp";
+                else $ft = $temp;
+            }
+        }
+
+        $where_camps = "";
+        $utms = array();
+        $utms["utm_source"] = $data_st["utm_source"];
+        $utms["utm_campaign"] = $data_st["utm_campaign"];
+        $utms["utm_content"] = $data_st["utm_content"];
+        $utms["utm_term"] = $data_st["utm_term"];
+        foreach ($utms as $key => $value) {
+            if ($value) {
+                if ($where_camps) $where_camps .= " $log `$key` = '$value'";
+                else $where_camps = "`$key` = '$value'";
+            }
+        }
+
+        //  "Split and Campaigns"
+        $sc = "";           
+        if ($data_st["split"] || $where_camps) {
+            if ($data_st["split"]) {
+                $sc = "`split` = '".$data_st["split"]."'";
+            }
+            if ($where_camps) {
+                $temp = "`camp_id` IN (SELECT `id` FROM `lan_camps` WHERE $where_camps)";
+                if ($sc) $sc .= " $log $temp";
+                else $sc = $temp;
+            }
+        }
+        // `camp_id` IN (SELECT FROM `lan_camps` WHERE $where_camps)
+
+        /// WHERE
+        if ($ft) $where .= "($ft)";
+        if ($sc) {
+            if ($where) $where .= " AND ($sc)";
+            else $where = $sc;
+        }
+
+        return $where;
     }
 
     //  1    Функции для работы с Базой Данных
@@ -193,6 +259,13 @@
         $query = substr($query, 0, -1);
         $query .= " WHERE `id` = '$id'";
         // echo $query;
+        return $mysqli->query($query);
+    }
+
+    function deleteRow($table, $id) {
+        if (!is_numeric($id)) exit;
+        global $mysqli;
+        $query = "DELETE FROM `$table` WHERE `id` = '$id'";
         return $mysqli->query($query);
     }
 

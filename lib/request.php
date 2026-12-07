@@ -57,8 +57,13 @@
             }
             else $message = "Вы не указали телефон!";
         }
+        elseif (isset($request["func"]) && $request["func"] == "delete") {
+            if (deleteOrder($request["id"])) { 
+                $message = "Заказ успешно удален!";
+                redirect("/admin/orders.php?message=".urlencode($message));
+            }
+            else $message = "Ошибка при удалении заказа!";
+        }
     }
-
-    
 
 ?>

@@ -40,6 +40,23 @@
             }
             else $message = "Вы не указали телефон!";
         }
+        elseif (isset($request["edit"])) {
+            $order = getOrder($request["id"]);
+            $date = array();
+            $data["price"] = ($request["price"])? $request["price"] : null;
+            $data["phone"] = $request["phone"];
+            if (isset($request["confirm"]) xor $order["date_confirm"]) $data["date_confirm"] = isset($request["confirm"])? time() : null;
+            if (isset($request["pay"]) xor $order["date_pay"]) $data["date_pay"] = isset($request["pay"])? time() : null;
+            if (isset($request["cancel"]) xor $order["date_cancel"]) $data["date_cancel"] = isset($request["cancel"])? time() : null;
+            if ($data["phone"]) {
+                if (setOrder($request["id"], $data)) { 
+                    $message = "Заказ успешно отредактирован!";
+                    redirect("/admin/orders.php?message=".urlencode($message));
+                }
+                else $message = "Ошибка при редактировании заказа!";
+            }
+            else $message = "Вы не указали телефон!";
+        }
     }
 
     

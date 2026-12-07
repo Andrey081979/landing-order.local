@@ -1,7 +1,7 @@
 <?php 
     require_once "../lib/start.php";
     require_once "top.php";
-
+    
     if (isAdmin()) { ?>
     <h1>Общая статистика</h1>
     <?php require_once "data.php"; ?>

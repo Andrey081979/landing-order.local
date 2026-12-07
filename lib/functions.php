@@ -63,6 +63,10 @@
         return getRow($query);
     }
 
+    function setOrder($id, $data) {
+        return setRow("lan_orders", $id, $data);
+    }
+
     //  6   4-3 Вывод статистики
 
     function getDataForOrders($count = true, $field = false) {
@@ -187,7 +191,8 @@
             else $query .= "'".$mysqli->real_escape_string($value)."',";
         }
         $query = substr($query, 0, -1);
-        $query .= " WHERE `id` = `$id`";
+        $query .= " WHERE `id` = '$id'";
+        // echo $query;
         return $mysqli->query($query);
     }
 

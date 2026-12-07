@@ -10,8 +10,8 @@
 ?>    
 
 <div id="form_order">
-    <h1>Добавить заказ</h1>
-    <form name="form_order" action="orders.php" method="post">
+    <h1><?php if (isset ($fd["date_order"])) { ?>Редактировать <?php } else { ?>Добавить <?php } ?> заказ</h1>
+    <form name="form_order" action="orders.php<?php if (isset ($fd["date_order"])) { ?>?func=edit&amp;id=<?= $fd["id"] ?><?php } ?>" method="post">
         <div>
             <label>Цена:</label> <input type="text" name="price" value="<?php if (isset($fd["price"]) && $fd["price"]) { ?><?= $fd["price"] ?><?php } ?>"/>
         </div>
@@ -28,8 +28,8 @@
             <label>Аннулирован:</label><input type="checkbox" name="cancel" <?php if (isset($fd["cancel"]) || isset($fd["date_cancel"])) { ?>checked="checked"<?php } ?>/>
         </div>
         <div>
-            <input type="hidden" name="id" value="0" />
-            <input type="submit" name="add" value="Добавить" />
+            <input type="hidden" name="id" value="<?php if (isset($fd["id"])) { ?><?= $fd["id"] ?><?php } ?>" />
+            <input type="submit" name="<?php if (isset ($fd["date_order"])) { ?>edit<?php } else { ?>add<?php } ?>" value="<?php if (isset ($fd["date_order"])) { ?>Редактировать <?php } else { ?>Добавить <?php } ?>" />
         </div>
     </form>
 </div>

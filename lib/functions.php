@@ -75,46 +75,53 @@
 
     //  6   4-3 Вывод статистики
 
-    function getDataForOrders($count = true, $field = false) {
+    function getDataForOrders($data_st, $count = true, $field = false) {
         if ($count) $count = "COUNT(`id`)";
         else $count = "SUM(`price`)";
         $query = "SELECT $count FROM `lan_orders`";
-        if ($field) $query .= " WHERE `$field` IS NOT NULL";
+        $where = getWhereForOrders($data_st);
+        if ($field) {
+            $temp = "`$field` IS NOT NULL";
+            if ($where) $where .= " AND $temp";
+            else $where = $temp;                      
+        }
+        if ($where) $query .= " WHERE $where";
+        // echo $query;
         $result = getCell($query);
         if (!$result) return 0;
         return $result;
     }
 
-    function getCountOrders() {
-        return getDataForOrders();
+    function getCountOrders($data_st = false) {
+        return getDataForOrders($data_st);
     }
 
-    function getCountConfirmOrders() {
-        return getDataForOrders(true, "date_confirm");
+    function getCountConfirmOrders($data_st = false) {
+        return getDataForOrders($data_st, true, "date_confirm");
     }
 
-    function getCountPayOrders() {
-        return getDataForOrders(true, "date_pay");
+    function getCountPayOrders($data_st = false) {
+        return getDataForOrders($data_st, true, "date_pay");
     }
 
-    function getCountCancelOrders() {
-        return getDataForOrders(true, "date_cancel");
+    function getCountCancelOrders($data_st = false) {
+        return getDataForOrders($data_st, true, "date_cancel");
     }
 
-    function getSummaOrders() {
-        return getDataForOrders(false);
+    function getSummaOrders($data_st = false) {
+        return getDataForOrders($data_st, false);
     }
 
-    function getSummaConfirmOrders() {
-        return getDataForOrders(false, "date_confirm");
+    function getSummaConfirmOrders($data_st = false) {
+        return getDataForOrders($data_st, false, "date_confirm");
     }
 
-    function getSummaPayOrders() {
-        return getDataForOrders(false, "date_pay");
+    function getSummaPayOrders($data_st = false) {
+        return getDataForOrders($data_st, false, "date_pay");
     }
 
-    function getSummaCancelOrders() {
-        return getDataForOrders(false, "date_cancel");
+    function getSummaCancelOrders($data_st = false) {
+        return getDataForOrders($data_st, false, "date_cancel");
     }
 
     //  7   4-4 Вывод заказов
@@ -127,9 +134,19 @@
         return $result;
     }
 
+    //  11  4-9 Статистика по рекламным кампаниям
+
+    function getTS($date) {         //  "getTimeStamp"
+        $regex = "/(\d{4})\.(\d{2}).(\d{2}) (\d{2}):(\d{2}):(\d{2})/";
+        preg_match($regex, $date, $matches);        
+        //  print_r($matches);          //  Array ( [0] => 2026.11.09 12:55:42 [1] => 2026 [2] => 11 [3] => 09 [4] => 12 [5] => 55 [6] => 42 )
+		return mktime($matches[4], $matches[5], $matches[6], $matches[2], $matches[3], $matches[1]);        
+    }
+
     //  10  4-8 Формирование WHERE для статистики
 
     function getWhereForOrders($data_st) {
+        if (!count($data_st)) return "";
         global $mysqli;
         foreach ($data_st as $key => $value) $data[$key] = $mysqli->real_escape_string($value);
         $log = $data_st["log"];
@@ -137,14 +154,15 @@
         $where = "";
 
         //  "FROM - TO"
-        $ft = "";           
-
+        $ft = "";
+        // print_r($data_st);
+        // exit; 
         if ($data_st["from"] || $data_st["to"]) {
             if ($data_st["from"]) {
                 $ft = "`date_order` > '".$data_st["from"]."'";
             }
             if ($data_st["to"]) {
-                $temp = "`date_order` < '".$data_st["from"]."'";
+                $temp = "`date_order` < '".$data_st["to"]."'";
                 if ($ft) $ft .= "AND $temp";
                 else $ft = $temp;
             }

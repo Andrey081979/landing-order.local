@@ -19,10 +19,12 @@
     }
     
     if (isAdmin()) {
+        $data_st = array();
         if (isset($request["logout"])) {
             logout();
             redirect("/admin");
         }
+
         elseif (isset($request["add"])) {
             $date = array();
             $data["price"] = ($request["price"])? $request["price"] : null;
@@ -40,6 +42,7 @@
             }
             else $message = "Вы не указали телефон!";
         }
+
         elseif (isset($request["edit"])) {
             $order = getOrder($request["id"]);
             $date = array();
@@ -57,12 +60,32 @@
             }
             else $message = "Вы не указали телефон!";
         }
+
         elseif (isset($request["func"]) && $request["func"] == "delete") {
             if (deleteOrder($request["id"])) { 
                 $message = "Заказ успешно удален!";
                 redirect("/admin/orders.php?message=".urlencode($message));
             }
             else $message = "Ошибка при удалении заказа!";
+        }
+
+        elseif (isset($request["statistics"])) {
+            // echo strtotime($request["from"]);
+            // exit;
+            // getTS($request["from"]);
+            //
+            // echo $request["from"];
+            $data_st["from"] = getTS($request["from"]);
+            // echo $data_st["from"];
+            // echo date(FORMAT_DATE, $data_st["from"]);
+            // exit;
+            $data_st["to"] = getTS($request["to"]);
+            $data_st["utm_source"] = $request["utm_source"];
+            $data_st["utm_campaign"] = $request["utm_campaign"];
+            $data_st["utm_content"] = $request["utm_content"];
+            $data_st["utm_term"] = $request["utm_term"];
+            $data_st["split"] = $request["split"];
+            $data_st["log"] = $request["log"] ?? null;
         }
     }
 

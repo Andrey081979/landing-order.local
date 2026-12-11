@@ -44,11 +44,12 @@
         <td>Дата подтверждения</td>
         <td>Дата оплаты</td>
         <td>Дата аннулирования</td>
+        <td>Кампания</td>
         <td>Функции</td>
     </tr>
     <?php foreach ($orders as $order) { ?>
         <tr>
-            <td><?= $order["id"] ?></td>
+            <td><?= $order["order_id"] ?></td>
             <td><?php if ($order["price"]) { ?><?= $order["price"] ?> рублей<?php } else { ?>Нет<?php } ?></td>
             <td><?= $order["phone"] ?></td>
             <td><?php if ($order["date_order"]) { ?><?= date(FORMAT_DATE, $order["date_order"]) ?><?php } else { ?>Нет<?php } ?></td>
@@ -56,9 +57,16 @@
             <td><?php if ($order["date_pay"]) { ?><?= date(FORMAT_DATE, $order["date_pay"]) ?><?php } else { ?>Нет<?php } ?></td>
             <td><?php if ($order["date_cancel"]) { ?><?= date(FORMAT_DATE, $order["date_cancel"]) ?><?php } else { ?>Нет<?php } ?></td>
             <td>
-                <a href="/admin/orders.php?func=edit&amp;id=<?= $order["id"] ?>">Редактировать</a>
+				<p>UTM Source: <?=$order["utm_source"]?></p>
+				<p>UTM Campaign: <?=$order["utm_campaign"]?></p>
+				<p>UTM Content: <?=$order["utm_content"]?></p>
+				<p>UTM Term: <?=$order["utm_term"]?></p>
+				<p>Split: <?=$order["split"]?></p>
+			</td>
+            <td>
+                <a href="/admin/orders.php?func=edit&amp;id=<?= $order["order_id"] ?>">Редактировать</a>
                 <br>
-                <a href="/admin/orders.php?func=delete&amp;id=<?= $order["id"] ?>">Удалить</a>
+                <a href="/admin/orders.php?func=delete&amp;id=<?= $order["order_id"] ?>">Удалить</a>
             </td>
         </tr>
     <?php } ?>

@@ -1,6 +1,7 @@
 <?php 
 
     $mysqli = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
+    $mysqli->set_charset("utf8");
 
     //  3
 
@@ -127,7 +128,8 @@
     //  7   4-4 Вывод заказов
 
     function getOrders() {
-        $query = "SELECT * FROM `lan_orders` ORDER BY `date_order` DESC";
+        // $query = "SELECT * FROM `lan_orders` ORDER BY `date_order` DESC";
+        $query = "SELECT *, `lan_orders`.`id` as `order_id` FROM `lan_orders` INNER JOIN `lan_camps` ON `lan_camps`.`id` = `lan_orders`.`camp_id` ORDER BY `date_order` DESC";
         $result = getTable($query);
         // print_r($result);
         if (!$result) return array();

@@ -7,10 +7,12 @@
         $rand = mt_rand(0, count($values) - 1);
         $_SESSION["split"] = $values[$rand];
     }
+    
     // print_r($_SESSION);
     // echo $_SESSION["split"];
 
-    // unset($_SESSION["camp_id"]);
+    unset($_SESSION["camp_id"]);
+
     if (!isset($_SESSION["camp_id"]) || !$_SESSION["camp_id"]) {
         $data = array();
         $data["ip"] = ip2long($_SERVER["REMOTE_ADDR"]);
